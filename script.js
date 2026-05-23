@@ -1,62 +1,33 @@
-let x = 0;
-let y = 0;
+const one = document.querySelector('.text__one');
+const two = document.querySelector('.text__two');
+const three = document.querySelector('.text__three');
+const four = document.querySelector('.text__four');
 
-function DomElement(selector, width, height, bg, fontSize) {
-  this.selector = selector;
-  this.height = height;
-  this.width = width;
-  this.bg = bg;
-  this.fontSize = fontSize;
+const date = new Date();
+const newYearDate = new Date('31 december 2026').getTime();
+const day = date.getDay();
+const time = date.getTime();
 
-  this.createElement = function () {
-    let element;
-    const newClass = this.selector.slice(1);
+const timeRemaining = (newYearDate - time) / 1000;
+const daysToNewYear = Math.floor(timeRemaining / 60 / 60 / 24);
+const currentTime = date.toLocaleTimeString();
+const currentHour = date.getHours();
 
-    if (this.selector.startsWith('.')) {
-      element = document.createElement('div');
-      element.classList.add(newClass);
-    } else if (this.selector.startsWith('#')) {
-      element = document.createElement('p');
-      element.setAttribute('id', newClass);
-    }
-    element.style.cssText = `
-        width: ${this.width}px;
-        height:${this.height}px;
-        background-color: ${this.bg};
-        font-size: ${this.fontSize}px;
-`;
-    element.textContent = 'любой текст';
-    document.body.append(element);
-    return element;
-  };
+const timeOfDay = ['утро', 'день', 'вечер', 'ночь'];
+const weekDay = ['понедельник', 'вторник', 'среда', 'четверг', 'пятница', 'суббота', 'воскресенье'];
+
+if (currentHour >= 0 && currentHour < 6) {
+  one.textContent = `Доброй ${timeOfDay[3]}`;
+} else if (currentHour >= 6 && currentHour < 12) {
+  one.textContent = `Доброе ${timeOfDay[0]}`;
+} else if (currentHour >= 12 && currentHour < 18) {
+  one.textContent = `Добрый ${timeOfDay[1]}`;
+} else {
+  one.textContent = `Добрый ${timeOfDay[2]}`;
 }
 
-const moveElement = (evt, el) => {
-  if (evt.key === 'ArrowUp') {
-    y -= 10;
-    el.style.top = y + 'px';
-    console.log('вверх');
-  } else if (evt.key === 'ArrowDown') {
-    y += 10;
-    el.style.top = y + 'px';
-    console.log('вниз');
-  } else if (evt.key === 'ArrowLeft') {
-    x -= 10;
-    el.style.left = x + 'px';
-    console.log('влево');
-  } else if (evt.key === 'ArrowRight') {
-    x += 10;
-    el.style.left = x + 'px';
-    console.log('вправо');
-  }
-};
+two.textContent = `Сегодня: ${weekDay[day]}`;
 
-document.addEventListener('DOMContentLoaded', () => {
-  const newel = new DomElement('.block', 100, 100, 'green', 15);
-  const el = newel.createElement();
-  el.style.position = 'absolute';
+three.textContent = `Текущее время: ${currentTime}`;
 
-  document.addEventListener('keydown', (evt) => {
-    moveElement(evt, el);
-  });
-});
+four.textContent = `До нового года осталось ${daysToNewYear} дней`;
